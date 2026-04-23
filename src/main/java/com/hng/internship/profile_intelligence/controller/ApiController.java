@@ -126,6 +126,7 @@ public class ApiController {
 
     }
 
+    @GetMapping("/search")
     public ResponseEntity<?> searchByNaturalLanguage(@RequestParam(required = false, name = "q") String search,
                                                      @RequestParam(defaultValue = "1", name = "page") int page,
                                                      @RequestParam(defaultValue = "10") int limit){

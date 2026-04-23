@@ -95,3 +95,22 @@ The parser uses rule-based keyword matching. The query string is lowercased and 
 ```
 
 ---
+Limitations
+
+    Country coverage is partial — only ~20 African countries are mapped. Queries like "people from france" or "males from brazil" will not match a country filter and may return an uninterpretable error unless another keyword is present.
+    No OR logic — queries like "males or females" are not supported. Only AND logic is applied across all detected filters.
+    young is not a stored age group — it maps to ages 16-24 for query purposes only. The database stores child, teenager, adult, senior.
+    No negation — queries like "not from nigeria" or "excluding seniors" are not supported.
+    No compound age ranges — queries like "between 20 and 30" are not supported. Only above X and young are handled.
+    Single country per query — if multiple countries are mentioned, only the first match is used.
+    No fuzzy matching — country names must match exactly. "Naija" for Nigeria or "SA" for South Africa will not be recognized.
+    No name search — querying by specific person names is not supported.
+
+
+Tech Stack
+
+    Java 21
+    Spring Boot 4.x
+    PostgreSQL (Neon)
+    Spring Data JPA with Specifications
+    UUID v7 via uuid-creator library
