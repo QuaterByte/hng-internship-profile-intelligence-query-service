@@ -9,6 +9,8 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
@@ -19,10 +21,18 @@ import java.util.Arrays;
 import java.util.List;
 
 @SpringBootApplication
-public class ProfileIntelligenceApplication {
+public class ProfileIntelligenceApplication  implements WebMvcConfigurer {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ProfileIntelligenceApplication.class, args);
+	}
+
+	@Override
+	public void addCorsMappings(CorsRegistry corsRegistry){
+		corsRegistry.addMapping("/**")
+				.allowedOrigins("*")
+				.allowedMethods("GET")
+				.allowedHeaders("*");
 	}
 
 	@Bean
